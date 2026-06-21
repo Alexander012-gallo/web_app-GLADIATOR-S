@@ -1,0 +1,228 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Inscripción Gym</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #0f1218;
+            color: white;
+        }
+
+        /* CONTENEDOR CENTRAL */
+
+        .main {
+            width: 100%;
+            max-width: 700px;
+            margin: auto;
+            padding: 35px;
+        }
+
+        .title {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+
+        .subtitle {
+            color: #9aa0ad;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        /* TARJETAS */
+        .card {
+            background: #1c212c;
+            border: 1px solid #2a2f3a;
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            color: #f2c218;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        /* INPUTS */
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            background: #141821;
+            border: 1px solid #303744;
+            border-radius: 8px;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        input[type="date"] {
+            color: white;
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+        }
+
+        label {
+            display: block;
+            color: #9aa0ad;
+            font-size: 12px;
+            margin-top: 12px;
+            margin-bottom: 6px;
+        }
+
+        /* CLASES */
+        .class-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #141821;
+            border: 1px solid #303744;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 12px;
+        }
+
+        .class-info h3 {
+            margin: 0;
+            font-size: 15px;
+        }
+
+
+        .class-info p {
+            margin: 5px 0 0;
+            color: #9aa0ad;
+            font-size: 12px;
+
+        }
+
+        input[type="radio"] {
+            width: auto;
+        }
+
+        .badge {
+            background: #174d32;
+            color: #2cff7a;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        /* BOTON */
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #f2c218;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+
+
+        button:hover {
+            background: #e6b800;
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        <div class="title">
+
+            Inscribir Cliente
+
+        </div>
+        <div class="subtitle">
+
+            Selecciona cliente y asigna clase
+
+        </div>
+        <form method="POST">
+            {% csrf_token %}
+
+            <!-- CLIENTE -->
+
+            <div class="card">
+                <div class="section-title">
+
+                    CLIENTE
+
+                </div>
+                <select name="id_cliente" required>
+                    <option value="">
+
+                        -- Selecciona cliente --
+
+                    </option>
+                    {% for c in clientes %}
+                    <option value="{{c.id_cliente}}">
+                        {{c.nombre_cliente}} {{c.apellido_cliente}}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <!-- CLASES -->
+
+            <div class="card">
+                <div class="section-title">
+
+                    CLASES DISPONIBLES
+
+                </div>
+                <select name="id_clase" required>
+                    <option value="">
+
+                        -- Selecciona clase --
+
+                    </option>
+
+                    {% for c in clases %}
+                    <option value="{{c.id_clase}}"> {{c.nombre_clase}} </option>
+                    {% endfor %}
+                </select>
+
+            </div>
+            <!-- INSCRIPCION -->
+            <div class="card">
+                <div class="section-title">
+
+                    DATOS DE INSCRIPCIÓN
+
+                </div>
+                <label>
+                    Fecha inscripción
+                </label>
+                <input type="date" name="fecha_inscripcion">
+                <label>
+                    Estado
+                </label>
+                <select name="estado_asistencia">
+                    <option>Pendiente</option>
+                    <option>Presente</option>
+                    <option>Ausente</option>
+                    <option>Justificado</option>
+                </select>
+            </div>
+            <button type="submit">
+
+                Inscribir Cliente
+
+            </button>
+        </form>
+    </div>
+</body>
+
+</html>
