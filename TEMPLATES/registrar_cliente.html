@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Cliente</title>
+
+    <style>
+        body {
+            background: #181a23;
+            color: #f5f6f8;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 540px;
+        }
+
+        h1 {
+            font-size: 22px;
+        }
+
+        p {
+            color: #9aa0ad;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        /* CARD */
+        .card {
+            background: #1e212c;
+            border: 1px solid #2c2f3b;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-size: 13px;
+            color: #f2c218;
+            margin-bottom: 16px;
+        }
+
+        /* LABEL */
+        label {
+            display: block;
+            font-size: 11px;
+            color: #9aa0ad;
+            margin-bottom: 6px;
+            margin-top: 10px;
+        }
+
+        /* INPUT GENERAL */
+        input {
+            width: 100%;
+            background: #14161e;
+            border: 1px solid #2c2f3b;
+            border-radius: 8px;
+            padding: 10px;
+            color: #f5f6f8;
+            box-sizing: border-box;
+            display: block;
+        }
+
+        /* SELECT */
+        select {
+            width: 100%;
+            background: #14161e;
+            border: 1px solid #2c2f3b;
+            border-radius: 8px;
+            padding: 10px;
+            color: #9aa0ad;
+            box-sizing: border-box;
+        }
+
+
+        select option {
+            background: #14161e;
+            color: white;
+        }
+
+        input[type="number"],
+        input[type="date"] {
+            color: #ffffff;
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+        }
+
+        /* ROWS */
+        .row {
+            display: flex;
+            gap: 16px;
+        }
+
+        .row>div {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* BUTTON */
+        button.submit {
+            width: 100%;
+            background: #f2c218;
+            color: #14161e;
+            border: none;
+            border-radius: 10px;
+            padding: 16px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="page">
+
+        <h1>Registrar Cliente</h1>
+        <p>Add a new client and assign a membership</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="card">
+                <h2>DATOS DEL CLIENTE</h2>
+
+                <label>Cédula del cliente</label>
+                <input name="id_cliente" type="text" required>
+
+                <div class="row">
+                    <div>
+                        <label>Nombres</label>
+                        <input name="nombre_cliente" required>
+                    </div>
+
+                    <div>
+                        <label>Apellidos</label>
+                        <input name="apellido_cliente" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div>
+                        <label>Edad</label>
+                        <input type="number" name="edad">
+                    </div>
+
+                    <div>
+                        <label>Email</label>
+                        <input name="correo">
+                    </div>
+                </div>
+
+                <label>Número de telefono</label>
+                <input name="telefono">
+            </div>
+
+            <div class="card">
+                <h2>MEMBRESIA</h2>
+
+                <label>Tipo</label>
+                <select name="tipo">
+                    <option>Diaria</option>
+                    <option>Mensual</option>
+                    <option>Trimestral</option>
+                    <option>Anual</option>
+                </select>
+
+                <div class="row">
+                    <div>
+                        <label>Fecha inicial</label>
+                        <input type="date" name="fecha_inicio">
+                    </div>
+
+                    <div>
+                        <label>Fecha final</label>
+                        <input type="date" name="fecha_fin">
+                    </div>
+                </div>
+
+                <label>Estado</label>
+                <select name="estado">
+                    <option>Activa</option>
+                    <option>Vencida</option>
+                    <option>Cancelada</option>
+                </select>
+            </div>
+
+            <button class="submit">Registrar Cliente</button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

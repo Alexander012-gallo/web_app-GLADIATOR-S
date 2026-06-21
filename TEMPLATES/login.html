@@ -1,0 +1,138 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Gym Login</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #12161C;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 900px;
+            height: 500px;
+            display: flex;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #1C222B;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* LEFT SIDE */
+        .left {
+            flex: 1;
+            background-image: url("{% static 'images/gym1.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .left h1 {
+            font-size: 32px;
+            margin: 0;
+            color: #ffffff;
+        }
+
+        .left span {
+            color: #F5C400;
+        }
+
+        .left p {
+            margin-top: 10px;
+            color: #AAB2BD;
+        }
+
+        /* RIGHT SIDE */
+        .right {
+            flex: 1;
+            background: #1C222B;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right h2 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .right small {
+            color: #AAB2BD;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #2E3742;
+            background: #141A22;
+            color: white;
+            outline: none;
+        }
+
+        input:focus {
+            border: 1px solid #F5C400;
+        }
+
+        .btn {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: #a38408;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #e6b800;
+        }
+
+        .footer {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #AAB2BD;
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- LEFT -->
+        <div class="left">
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right">
+
+            <h2>Welcome back</h2>
+
+            <input type="text" name="username" placeholder="Username">
+            <input type="password" name="password" placeholder="Password">
+
+            <button class="btn">LOGIN</button>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
